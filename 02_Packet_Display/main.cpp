@@ -8,6 +8,7 @@
 #include <pcap.h>
 
 #include <array>
+#include <algorithm>
 #include <charconv>
 #include <cstdint>
 #include <cstdio>
@@ -25,6 +26,7 @@ constexpr int kSnapshotLength = 65535;
 constexpr int kCaptureTimeoutMs = 100;
 constexpr int kCaptureBufferBytes = 4 * 1024 * 1024;
 constexpr int kPacketsPerBatch = 64;
+constexpr std::size_t kPacketLimit = 100;
 
 struct CaptureDevice {
     std::string name;
@@ -444,7 +446,7 @@ int main() {
     }
     std::size_t totalDisplayed = 0;
     bool captureError = false;
-    while (true) {
+    while (totalDisplayed < kPacketLimit) {
         if (_kbhit()) {
             int key = _getch();
             if (key == 0 || key == 224) key = _getch(); // Consume extended-key scan code.
@@ -453,7 +455,9 @@ int main() {
 
         output.text.clear();
         output.packetCount = 0;
-        const int result = pcap_dispatch(capture, kPacketsPerBatch, capturePacket,
+        const int remaining = static_cast<int>(kPacketLimit - totalDisplayed);
+        const int batchSize = (std::min)(kPacketsPerBatch, remaining);
+        const int result = pcap_dispatch(capture, batchSize, capturePacket,
                                          reinterpret_cast<u_char*>(&output));
         if (result == PCAP_ERROR) {
             std::cerr << "Capture error: " << pcap_geterr(capture) << '\n';
