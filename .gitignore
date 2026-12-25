@@ -1,32 +1,26 @@
-# Ignore Visual Studio build and workspace folders at every depth.
+﻿# Ignore build and IDE data everywhere.
 **/x64/
 **/.vs/
 
-# This repository publishes only each app's main source file.
+# Publish only the exercise source and its README files.
 *
 !.gitignore
 !.gitattributes
-
-!/ConsoleApplication1/
-/ConsoleApplication1/*
-!/ConsoleApplication1/ConsoleApplication1/
-/ConsoleApplication1/ConsoleApplication1/*
-!/ConsoleApplication1/ConsoleApplication1/ConsoleApplication1.cpp
-
-!/ConsoleApplication2/
-/ConsoleApplication2/*
-!/ConsoleApplication2/ConsoleApplication2/
-/ConsoleApplication2/ConsoleApplication2/*
-!/ConsoleApplication2/ConsoleApplication2/ConsoleApplication2.cpp
-
-!/Packet capturing/
-/Packet capturing/*
-!/Packet capturing/Packet capturing/
-/Packet capturing/Packet capturing/*
-!/Packet capturing/Packet capturing/Packet capturing.cpp
-
-!/accountant/
-/accountant/*
-!/accountant/accountant/
-/accountant/accountant/*
-!/accountant/accountant/accountant.cpp
+!01_Array_Processing/
+!01_Array_Processing/main.cpp
+!01_Array_Processing/README.md
+!02_Packet_Display/
+!02_Packet_Display/main.cpp
+!02_Packet_Display/README.md
+!03_Snake_Game/
+!03_Snake_Game/main.cpp
+!03_Snake_Game/README.md
+!04_Password_Checker/
+!04_Password_Checker/main.cpp
+!04_Password_Checker/README.md
+!05_Number_Guessing_Game/
+!05_Number_Guessing_Game/main.cpp
+!05_Number_Guessing_Game/README.md
+!06_Parking/
+!06_Parking/main.cpp
+!06_Parking/README.md
